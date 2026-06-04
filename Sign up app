@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Streak Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            font-size: 20px;
+            padding: 10px 20px;
+        }
+        .streak {
+            font-size: 40px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Daily Streak Tracker</h1>
+    <div class="streak">🔥 Streak: <span id="streak">0</span></div>
+    <button onclick="checkIn()">Check In Today</button>
+
+    <script>
+        let streak = Number(localStorage.getItem("streak")) || 0;
+        let lastDate = localStorage.getItem("lastDate");
+
+        const today = new Date().toDateString();
+
+        if (lastDate) {
+            const last = new Date(lastDate);
+            const now = new Date(today);
+
+            const diffDays = Math.floor(
+                (now - last) / (1000 * 60 * 60 * 24)
+            );
+
+            if (diffDays > 1) {
+                streak = 0;
+                localStorage.setItem("streak", streak);
+            }
+        }
+
+        document.getElementById("streak").textContent = streak;
+
+        function checkIn() {
+            const today = new Date().toDateString();
+
+            if (lastDate === today) {
+                alert("Already checked in today!");
+                return;
+            }
+
+            if (lastDate) {
+                const last = new Date(lastDate);
+                const now = new Date(today);
+
+                const diffDays = Math.floor(
+                    (now - last) / (1000 * 60 * 60 * 24)
+                );
+
+                if (diffDays === 1) {
+                    streak++;
+                } else {
+                    streak = 1;
+                }
+            } else {
+                streak = 1;
+            }
+
+            lastDate = today;
+
+            localStorage.setItem("streak", streak);
+            localStorage.setItem("lastDate", lastDate);
+
+            document.getElementById("streak").textContent = streak;
+        }
+    </script>
+
+</body>
+</html>
